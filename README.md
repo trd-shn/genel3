@@ -20,7 +20,8 @@ hepsi **tek bir kontrol panelinden** yönetilecek şekilde tek sitede toplandı.
 
 Alt menü: **Liste** · **Oyun** · **Oynat/Duraklat** · **Kayıt** · **Video**
 
-- **Oyun:** oyunun kendi paneli tam ekran açılır (mod, makine, top, arena ayarları). Tekrar basınca sahneye dönülür.
+- **Liste:** oyun türüne göre: NexusBoxLab · Splitworks · ThisIsMyAI · BimBall · SimLoop (toplam 51 oyun; `1·2` = uygulama grubu · varyant).
+- **Oyun:** tüm oyunlar için ortak ayar paneli. Açık oyunun bütün ayarları (makine, top, arena, stil, fizik) aynı görünümle listelenir ve doğrudan oyuna uygulanır.
 - **Kayıt:** otomatik. Oyunu baştan başlatır, kaydeder, patlama anından sonra "Patlama sonrası" süresi kadar daha çekip kendisi durur. Patlama olmazsa "En uzun" süresinde durur.
 - **Video:** oran, kalite, FPS, hız, patlama sonrası süre, en uzun süre, ses, yeniden, patlat.
 

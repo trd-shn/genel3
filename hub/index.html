@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="hub.css" />
 </head>
 <body>
-<!-- Simülasyon: sahne modunda arkada masaüstü boyutunda çalışır; "Oyun Ayarları" modunda tam ekran ve dokunulabilir -->
+<!-- Simülasyon arkada masaüstü boyutunda çalışır; görünmez -->
 <div class="engine" id="engine"><iframe id="frame" title="sim" allow="autoplay"></iframe></div>
 
 <!-- Sahne: ekranda görünen = kaydedilen -->
@@ -48,6 +48,11 @@
 <section class="sheet" id="sheetList" hidden>
   <div class="grip"></div>
   <div id="list"></div>
+</section>
+
+<section class="sheet tall" id="sheetGame" hidden>
+  <div class="grip"></div>
+  <div id="game"></div>
 </section>
 
 <section class="sheet" id="sheetSet" hidden>

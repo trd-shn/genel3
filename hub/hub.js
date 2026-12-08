@@ -1,8 +1,8 @@
-/* Sim hub — mobil öncelikli. Sahne = kayıt. Oyun ayarları = oyunun kendi paneli. Kayıt = otomatik (baştan patlamaya). */
+/* Sim hub — mobil öncelikli. Sahne = kayıt. Tek ortak oyun paneli. Kayıt = otomatik (baştan patlamaya). */
 (function () {
   'use strict';
 
-  var KEY = 'simhub-v3';
+  var KEY = 'simhub-v4';
   var DEF = {
     speed: 1, paused: false, volume: 1, muted: false,
     aspect: '9:16', quality: 1080, fps: 60, tail: 2.5, max: 60, last: null
@@ -14,7 +14,7 @@
   var frame = $('frame'), out = $('out'), stage = $('stage');
   var g = out.getContext('2d', { alpha: false });
   var flat = [], cur = -1;
-  var edit = false;
+  var pendingMod = null;
 
   function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
   function bridge() {
@@ -58,7 +58,6 @@
 
   function draw(t) {
     requestAnimationFrame(draw);
-    if (edit && !rec) return; // ayar modunda sahne gizli
     var b = bridge();
     var src = b && b.canvas();
     if (src && t - bgAt > 500) {
@@ -95,7 +94,6 @@
   }
   function autoRec() {
     if (!out.captureStream || !window.MediaRecorder) { toast('Kayıt desteklenmiyor'); return; }
-    setEdit(false);
     sheet(null);
     var b = bridge();
     if (!b) return;
@@ -153,7 +151,7 @@
     var mime = rec.mimeType || 'video/webm';
     var ext = mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
     var blob = new Blob(chunks, { type: mime.split(';')[0] });
-    var name = 'sim-' + flat[cur].label.replace('·', '-') + '-' + Date.now() + '.' + ext;
+    var name = 'sim-' + flat[cur].game + '-' + flat[cur].label.replace('·', '-') + '-' + Date.now() + '.' + ext;
     rec = null;
     deliver(blob, name);
   }
@@ -187,43 +185,61 @@
     tt = setTimeout(function () { el.hidden = true; }, 1200);
   }
 
-  // ---------- Oyun Ayarları modu ----------
-  function setEdit(on) {
-    if (on && (rec || armT)) return;
-    edit = on;
-    document.body.classList.toggle('edit', on);
-    $('bGame').classList.toggle('on', on);
-    if (!on) size();
-  }
-
   // ---------- Simülasyon seçimi ----------
   function open(i) {
     if (rec || armT) stopRec();
     cur = (i + flat.length) % flat.length;
     var f = flat[cur];
     S.last = f.key; save();
-    frame.src = f.file;
-    toast(f.label);
+    var b = bridge();
+    if (b && frame.dataset.file === f.file) {
+      b.selectModule(f.mod);
+    } else {
+      pendingMod = f.mod;
+      frame.dataset.file = f.file;
+      frame.src = f.file;
+    }
+    toast(f.gameTitle + ' ' + f.label);
     markList();
+    panelSig = '';
   }
   frame.addEventListener('load', function () {
     push();
     var b = bridge();
-    if (b) {
-      b.on(onSimEvent);
-      b.unlockAudio();
+    if (!b) return;
+    b.on(onSimEvent);
+    b.unlockAudio();
+    if (pendingMod) {
+      var m = pendingMod;
+      pendingMod = null;
+      setTimeout(function () { b.selectModule(m); }, 250);
     }
   });
 
-  function buildList(groups) {
-    var html = '';
-    groups.forEach(function (gr, gi) {
-      html += '<div class="grp"><div class="grp-n">' + (gi + 1) + '</div><div class="tiles">';
+  function buildList(c) {
+    var byGame = {};
+    c.games.forEach(function (gm) { byGame[gm.id] = []; });
+    c.groups.forEach(function (gr, gi) {
       gr.variants.forEach(function (v, vi) {
+        if (!v.file) return;
+        (v.modules || ['nexus']).forEach(function (m) {
+          if (byGame[m]) byGame[m].push({ gr: gr, v: v, gi: gi, vi: vi, mod: m });
+        });
+      });
+    });
+    var html = '';
+    c.games.forEach(function (gm) {
+      var list = byGame[gm.id];
+      if (!list.length) return;
+      html += '<div class="gsec"><div class="gtitle"><b>' + gm.title + '</b><small>' + gm.sub + '</small><i>' + list.length + '</i></div><div class="tiles4">';
+      list.forEach(function (e) {
         var idx = flat.length;
-        flat.push({ key: gr.id + '/' + v.id, file: v.file, label: (gi + 1) + '·' + (vi + 1) });
-        html += '<button class="tile" data-i="' + idx + '" aria-label="' + (gi + 1) + '.' + (vi + 1) + '">' +
-          (v.thumb ? '<img loading="lazy" alt="" src="' + v.thumb + '">' : '') + '<b>' + (vi + 1) + '</b></button>';
+        var label = (e.gi + 1) + '·' + (e.vi + 1);
+        var base = e.gr.id + '--' + e.v.id;
+        flat.push({ key: e.gr.id + '/' + e.v.id + '#' + e.mod, file: e.v.file, mod: e.mod, game: e.mod, gameTitle: gm.title, label: label });
+        html += '<button class="tile" data-i="' + idx + '" aria-label="' + gm.title + ' ' + label + '">' +
+          '<img loading="lazy" alt="" src="thumbs/' + base + '--' + e.mod + '.jpg" onerror="this.onerror=null;this.src=\'thumbs/' + base + '.jpg\'">' +
+          '<b>' + label + '</b></button>';
       });
       html += '</div></div>';
     });
@@ -236,25 +252,130 @@
 
   // ---------- Alt sayfalar ----------
   function sheet(id) {
-    ['sheetList', 'sheetSet'].forEach(function (s) { $(s).hidden = s !== id; });
+    ['sheetList', 'sheetSet', 'sheetGame'].forEach(function (s) { $(s).hidden = s !== id; });
     $('scrim').hidden = !id;
     $('bList').classList.toggle('on', id === 'sheetList');
     $('bSet').classList.toggle('on', id === 'sheetSet');
+    $('bGame').classList.toggle('on', id === 'sheetGame');
+    if (id === 'sheetGame') { panelSig = ''; renderPanel(); }
     if (id === 'sheetList') {
       var a = $('list').querySelector('.tile.active');
       if (a) a.scrollIntoView({ block: 'center' });
     }
   }
   $('scrim').onclick = function () { sheet(null); };
-  $('bList').onclick = function () { setEdit(false); sheet($('sheetList').hidden ? 'sheetList' : null); };
-  $('bSet').onclick = function () { setEdit(false); sheet($('sheetSet').hidden ? 'sheetSet' : null); };
-  $('bGame').onclick = function () { sheet(null); setEdit(!edit); };
+  $('bList').onclick = function () { sheet($('sheetList').hidden ? 'sheetList' : null); };
+  $('bSet').onclick = function () { sheet($('sheetSet').hidden ? 'sheetSet' : null); };
+  $('bGame').onclick = function () { sheet($('sheetGame').hidden ? 'sheetGame' : null); };
   $('list').onclick = function (e) {
     var t = e.target.closest('.tile');
     if (!t) return;
     open(Number(t.dataset.i));
     sheet(null);
   };
+
+  // ---------- Ortak oyun paneli ----------
+  // Köprü, açık oyunun kontrollerini tarar; burada hepsi aynı görünümle çizilir.
+  var panelSig = '', dragging = false;
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+  function sigOf(secs) {
+    return JSON.stringify(secs.map(function (s) {
+      return [s.title, s.items.map(function (it) {
+        return [it.t, it.label || it.title || '', it.opts ? it.opts.map(function (o) { return o.title || o[1]; }) : 0, it.min, it.max];
+      })];
+    }));
+  }
+  function ctlHtml(it) {
+    switch (it.t) {
+      case 'range':
+        return '<div class="ctl"><div class="row"><span>' + esc(it.label) + '</span><b data-val="' + it.id + '">' + esc(it.value) + '</b></div>' +
+          '<input type="range" data-id="' + it.id + '" min="' + it.min + '" max="' + it.max + '" step="' + it.step + '" value="' + it.v + '"></div>';
+      case 'group':
+        var cardy = it.opts.length > 6 || it.opts.some(function (o) { return o.sub || o.title.length > 16; });
+        return '<div class="ctl"><div class="' + (cardy ? 'cards' : 'chips') + '">' + it.opts.map(function (o) {
+          return '<button data-id="' + o.id + '" class="' + (o.on ? 'on' : '') + '">' +
+            (cardy ? '<b>' + esc(o.title) + '</b>' + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') : esc(o.title)) + '</button>';
+        }).join('') + '</div></div>';
+      case 'toggle':
+        return '<button class="tg ' + (it.on ? 'on' : '') + '" data-id="' + it.id + '"><span>' + esc(it.label) + '</span><i></i></button>';
+      case 'button':
+        return '<button class="actbtn" data-id="' + it.id + '">' + esc(it.title) + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</button>';
+      case 'select':
+        return '<div class="ctl"><div class="row"><span>' + esc(it.label) + '</span></div><select data-id="' + it.id + '">' +
+          it.opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === it.v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>';
+      case 'color':
+        return '<div class="ctl"><div class="row"><span>' + esc(it.label) + '</span><input type="color" data-id="' + it.id + '" value="' + esc(it.v) + '"></div></div>';
+      case 'text':
+        return '<div class="ctl"><div class="row"><span>' + esc(it.label) + '</span></div><input type="' + (it.num ? 'number' : 'text') + '" data-id="' + it.id + '" value="' + esc(it.v) + '"></div>';
+    }
+    return '';
+  }
+  function renderPanel() {
+    if ($('sheetGame').hidden || dragging) return;
+    var b = bridge();
+    var box = $('game');
+    if (!b || !b.panel) { box.innerHTML = '<div class="empty">…</div>'; return; }
+    var secs;
+    try { secs = b.panel(); } catch (e) { secs = []; }
+    var sig = sigOf(secs);
+    if (sig !== panelSig) {
+      panelSig = sig;
+      var top = box.parentElement.scrollTop;
+      box.innerHTML = secs.length ? secs.map(function (s) {
+        return '<div class="sec">' + (s.title ? '<h4>' + esc(s.title) + '</h4>' : '') + s.items.map(ctlHtml).join('') + '</div>';
+      }).join('') : '<div class="empty">—</div>';
+      box.parentElement.scrollTop = top;
+      return;
+    }
+    // aynı yapı: sadece değerleri güncelle
+    secs.forEach(function (s) {
+      s.items.forEach(function (it) {
+        if (it.t === 'range') {
+          var r = box.querySelector('input[data-id="' + it.id + '"]');
+          if (r && document.activeElement !== r) r.value = it.v;
+          var vb = box.querySelector('[data-val="' + it.id + '"]');
+          if (vb) vb.textContent = it.value;
+        } else if (it.t === 'group') {
+          it.opts.forEach(function (o) {
+            var e = box.querySelector('[data-id="' + o.id + '"]');
+            if (e) e.classList.toggle('on', !!o.on);
+          });
+        } else if (it.t === 'toggle') {
+          var t = box.querySelector('[data-id="' + it.id + '"]');
+          if (t) t.classList.toggle('on', !!it.on);
+        }
+      });
+    });
+  }
+  function actOn(el, value) {
+    var b = bridge();
+    if (!b) return;
+    b.act(Number(el.dataset.id), value);
+    setTimeout(renderPanel, 120);
+    setTimeout(renderPanel, 450);
+  }
+  var game = $('game');
+  game.addEventListener('click', function (e) {
+    var el = e.target.closest('button[data-id]');
+    if (el) actOn(el);
+  });
+  game.addEventListener('input', function (e) {
+    var el = e.target;
+    if (el.matches('input[type=range]')) {
+      dragging = true;
+      var b = bridge();
+      if (b) b.act(Number(el.dataset.id), el.value);
+    }
+  });
+  game.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.matches('input[type=range]')) { dragging = false; setTimeout(renderPanel, 120); return; }
+    if (el.matches('select,input')) actOn(el, el.value);
+  });
+  ['pointerup', 'touchend'].forEach(function (t) { game.addEventListener(t, function () { setTimeout(function () { dragging = false; }, 200); }); });
+  setInterval(renderPanel, 700);
 
   // ---------- Kontroller ----------
   $('bPlay').onclick = function () { set({ paused: !S.paused }); };
@@ -307,14 +428,15 @@
 
   // Masaüstü kısayolları
   document.addEventListener('keydown', function (e) {
-    if (e.ctrlKey || e.metaKey || e.altKey || edit) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
     var k = e.key.toLowerCase(), b = bridge();
     if (e.code === 'Space') set({ paused: !S.paused });
     else if (k === 'r' && b) b.action('restart');
     else if (k === 'b' && b) b.action('burst');
     else if (k === 'm') set({ muted: !S.muted });
     else if (k === 'k') recBtn();
-    else if (k === 'g') setEdit(true);
+    else if (k === 'g') sheet('sheetGame');
     else if (e.key === 'ArrowRight') open(cur + 1);
     else if (e.key === 'ArrowLeft') open(cur - 1);
     else if (e.key === 'Escape') sheet(null);
@@ -324,9 +446,7 @@
 
   // ---------- Başlat ----------
   fetch('catalog.json').then(function (r) { return r.json(); }).then(function (c) {
-    buildList(c.groups.map(function (gr) {
-      return { id: gr.id, variants: gr.variants.filter(function (v) { return v.file; }) };
-    }));
+    buildList(c);
     ui();
     size();
     var i = flat.findIndex(function (f) { return f.key === S.last; });
