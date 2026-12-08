@@ -37,7 +37,7 @@ apps/
   <grup>/<varyant>/             # her simülasyonun kaynak kodu (React + Vite)
 hub/                            # ana sayfa, kontrol paneli, köprü, küçük resimler
 scripts/build.mjs               # hepsini derler -> site/
-.github/workflows/pages.yml     # push'ta derleyip gh-pages dalına yayınlar
+.github/workflows/pages.yml     # push'ta derleyip GitHub Actions ile Pages'e yayınlar
 ```
 
 ## Yerelde çalıştırma
