@@ -700,8 +700,10 @@ export class Sim {
   startBurst() {
     if (this.state !== 'run') return;
     this.state = 'burst';
+    (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
     this.burstT = 0;
     this.burstFlag = true;
+    (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
     this.flash = 1;
     this.shake = 42;
     for (const p of this.machine.parts) p.freeze();

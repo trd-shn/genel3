@@ -310,6 +310,7 @@ export class TimlSimulation {
           this.pressurePct = Math.min(100, this.pressurePct + dt * 7.8);
           if (this.pressurePct >= 100) {
             this.shattered = true;
+            (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
             soundEngine.playPlatformShatter();
             this.shardVel = this.marbles.map((m) => {
               const spd = 0.8 + Math.random() * 1.9;

@@ -18,14 +18,13 @@ hepsi **tek bir kontrol panelinden** yönetilecek şekilde tek sitede toplandı.
 
 ## Kullanım (mobil öncelikli)
 
-Ekranda sadece sahne var; uygulamaların kendi panelleri gizli. Ekranda görünen = kaydedilen video.
+Alt menü: **Liste** · **Oyun** · **Oynat/Duraklat** · **Kayıt** · **Video**
 
-Alt menü: **Liste** · **Yeniden** · **Oynat/Duraklat** · **Kayıt** · **Ayarlar** (hız, oran 9:16/1:1/4:5/16:9, kalite 720p/1080p/1440p, ses, patlat).
-Sahnede sağa/sola kaydırınca sonraki/önceki simülasyon açılır.
+- **Oyun:** oyunun kendi paneli tam ekran açılır (mod, makine, top, arena ayarları). Tekrar basınca sahneye dönülür.
+- **Kayıt:** otomatik. Oyunu baştan başlatır, kaydeder, patlama anından sonra "Patlama sonrası" süresi kadar daha çekip kendisi durur. Patlama olmazsa "En uzun" süresinde durur.
+- **Video:** oran, kalite, FPS, hız, patlama sonrası süre, en uzun süre, ses, yeniden, patlat.
 
-Kayıt: tarayıcı destekliyorsa H.264 `.mp4` (telefon galerisi ve sosyal medya doğrudan açar), yoksa `.webm`. Telefonda paylaş menüsü açılır.
-
-Masaüstü kısayolları: `Boşluk` duraklat · `R` yeniden · `B` patlat · `K` kayıt · `M` ses · `←` `→` önceki/sonraki.
+Kayıt formatı: destekleniyorsa H.264 `.mp4`, yoksa `.webm`. Ekranda görünen = kaydedilen.
 
 ## Klasör yapısı
 

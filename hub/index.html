@@ -10,32 +10,36 @@
 <link rel="stylesheet" href="hub.css" />
 </head>
 <body>
-<!-- Simülasyon burada, ekranın arkasında masaüstü boyutunda çalışır; görünmez -->
-<div class="engine"><iframe id="frame" title="sim" allow="autoplay"></iframe></div>
+<!-- Simülasyon: sahne modunda arkada masaüstü boyutunda çalışır; "Oyun Ayarları" modunda tam ekran ve dokunulabilir -->
+<div class="engine" id="engine"><iframe id="frame" title="sim" allow="autoplay"></iframe></div>
 
-<!-- Görünen tek şey: kayıt canvas'ı (ne görüyorsan o kaydedilir) -->
+<!-- Sahne: ekranda görünen = kaydedilen -->
 <main class="stage" id="stage">
   <canvas id="out"></canvas>
-  <div class="rec-badge" id="recBadge" hidden><i></i><span id="recTime">00:00</span></div>
+  <div class="rec-badge" id="recBadge" hidden><i></i><span id="recTime">00:00</span><span id="recState"></span></div>
   <div class="toast" id="toast" hidden></div>
 </main>
 
 <nav class="bar" aria-label="menü">
   <button id="bList" aria-label="Liste">
     <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Liste</span>
   </button>
-  <button id="bRestart" aria-label="Yeniden">
-    <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>
+  <button id="bGame" aria-label="Oyun Ayarları">
+    <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+    <span>Oyun</span>
   </button>
   <button id="bPlay" class="big" aria-label="Oynat/Duraklat">
     <svg viewBox="0 0 24 24" class="i-pause"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
     <svg viewBox="0 0 24 24" class="i-play"><path d="M7 4.5v15l13-7.5z"/></svg>
   </button>
-  <button id="bRec" aria-label="Kayıt">
+  <button id="bRec" aria-label="Otomatik Kayıt">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4" class="dot"/></svg>
+    <span>Kayıt</span>
   </button>
-  <button id="bSet" aria-label="Ayarlar">
-    <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+  <button id="bSet" aria-label="Video Ayarları">
+    <svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>
+    <span>Video</span>
   </button>
 </nav>
 
@@ -49,34 +53,52 @@
 <section class="sheet" id="sheetSet" hidden>
   <div class="grip"></div>
   <div class="opt">
-    <svg viewBox="0 0 24 24" aria-label="Hız"><path d="M12 13l4-4"/><path d="M4 17a8 8 0 1 1 16 0"/></svg>
-    <div class="seg" id="speedSeg">
-      <button data-v="0.5">0.5×</button><button data-v="1">1×</button><button data-v="1.5">1.5×</button><button data-v="2">2×</button><button data-v="3">3×</button>
-    </div>
-  </div>
-  <div class="opt">
-    <svg viewBox="0 0 24 24" aria-label="Oran"><rect x="7" y="3" width="10" height="18" rx="2"/></svg>
+    <label>Oran</label>
     <div class="seg" id="aspectSeg">
       <button data-v="9:16">9:16</button><button data-v="1:1">1:1</button><button data-v="4:5">4:5</button><button data-v="16:9">16:9</button>
     </div>
   </div>
   <div class="opt">
-    <svg viewBox="0 0 24 24" aria-label="Kalite"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 15V9l3 3 3-3v6"/></svg>
+    <label>Kalite</label>
     <div class="seg" id="qualitySeg">
       <button data-v="720">720p</button><button data-v="1080">1080p</button><button data-v="1440">1440p</button>
     </div>
   </div>
   <div class="opt">
-    <button class="icon-btn" id="bMute" aria-label="Ses">
+    <label>FPS</label>
+    <div class="seg" id="fpsSeg">
+      <button data-v="30">30</button><button data-v="60">60</button>
+    </div>
+  </div>
+  <div class="opt">
+    <label>Hız</label>
+    <div class="seg" id="speedSeg">
+      <button data-v="0.5">0.5×</button><button data-v="1">1×</button><button data-v="1.5">1.5×</button><button data-v="2">2×</button><button data-v="3">3×</button>
+    </div>
+  </div>
+  <div class="opt">
+    <label>Patlama sonrası</label>
+    <div class="seg" id="tailSeg">
+      <button data-v="1">1 sn</button><button data-v="2.5">2.5 sn</button><button data-v="4">4 sn</button><button data-v="6">6 sn</button>
+    </div>
+  </div>
+  <div class="opt">
+    <label>En uzun</label>
+    <div class="seg" id="maxSeg">
+      <button data-v="30">30 sn</button><button data-v="60">60 sn</button><button data-v="120">2 dk</button><button data-v="180">3 dk</button>
+    </div>
+  </div>
+  <div class="opt">
+    <label>Ses</label>
+    <button class="icon-btn" id="bMute" aria-label="Sessiz">
       <svg viewBox="0 0 24 24" class="i-on"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
       <svg viewBox="0 0 24 24" class="i-off"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
     </button>
     <input type="range" id="volume" min="0" max="1" step="0.01" aria-label="Ses seviyesi" />
   </div>
-  <div class="opt">
-    <button class="wide" id="bBurst" aria-label="Patlat">
-      <svg viewBox="0 0 24 24"><path d="M12 2l2 6 6-2-4 5 6 3-7 1 1 7-4-5-4 5 1-7-7-1 6-3-4-5 6 2z"/></svg>
-    </button>
+  <div class="opt two">
+    <button class="act" id="bRestart">↺ Yeniden</button>
+    <button class="act hot" id="bBurst">✸ Patlat</button>
   </div>
 </section>
 

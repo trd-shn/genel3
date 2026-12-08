@@ -57,10 +57,13 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
   background: #0b0c0f; border-top: 1px solid var(--line);
 }
 .bar button {
-  width: 56px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: var(--text);
+  width: 60px; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border-radius: 14px; color: var(--mute);
 }
+.bar button span { font-size: 10px; font-weight: 600; letter-spacing: .2px; }
 .bar button:active { background: #ffffff14; }
 .bar button.on { color: var(--accent); }
+.bar .big { justify-content: center; }
 .bar .big {
   width: 58px; height: 58px; border-radius: 50%; background: var(--accent); color: #000; margin-top: -18px;
   box-shadow: 0 4px 18px #f5a52455;
@@ -71,6 +74,7 @@ body.paused .bar .big .i-play { display: block; }
 body.paused .bar .big .i-pause { display: none; }
 #bRec .dot { fill: var(--red); stroke: none; }
 #bRec.rec { color: var(--red); }
+#bRec.rec span::after { content: ' ■'; }
 #bRec.rec .dot { animation: blink 1s infinite; }
 
 /* Alt sayfalar */
@@ -120,5 +124,21 @@ body.muted .icon-btn .i-on { display: none; }
 @media (min-width: 700px) {
   .bar { left: 50%; right: auto; width: 420px; transform: translateX(-50%); bottom: 12px; height: var(--bar-h); padding: 0; border-radius: 20px; border: 1px solid var(--line); }
   .stage { bottom: 0; padding-bottom: calc(var(--bar-h) + 24px); }
+  body.edit .engine { bottom: calc(var(--bar-h) + 24px); }
   .sheet { left: 50%; right: auto; width: 480px; transform: translateX(-50%); bottom: calc(var(--bar-h) + 24px); border-radius: 18px; border: 1px solid var(--line); animation: none; }
 }
+
+/* Oyun Ayarları modu: oyunun kendi paneli tam ekran ve dokunulabilir */
+body.edit .engine {
+  z-index: 2; pointer-events: auto; overflow: auto;
+  bottom: calc(var(--bar-h) + var(--safe-b)); height: auto;
+}
+body.edit .engine iframe { width: 100% !important; height: 100% !important; }
+body.edit .stage { visibility: hidden; }
+
+/* Video ayar satırları */
+.opt label { flex: none; width: 92px; font-size: 13px; color: var(--mute); }
+.opt.two { gap: 10px; }
+.act { flex: 1; height: 44px; border-radius: 12px; background: #1c1f25; font-weight: 600; }
+.act.hot { background: #2a1d0a; color: var(--accent); }
+.rec-badge #recState:not(:empty) { color: var(--accent); margin-left: 4px; }

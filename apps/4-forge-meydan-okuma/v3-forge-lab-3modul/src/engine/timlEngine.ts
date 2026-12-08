@@ -360,6 +360,7 @@ export class TimlMarbleEngine {
   public triggerBurst(): void {
     if (this.isBurst) return;
     this.isBurst = true;
+    (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
     this.burstTime = this.elapsed;
     this.ringStress = 1;
     soundEngine.playPlatformBurst();

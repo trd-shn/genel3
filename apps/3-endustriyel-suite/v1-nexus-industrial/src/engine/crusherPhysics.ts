@@ -1169,6 +1169,7 @@ export class CrusherSimulation {
   public triggerPlatformExplosion() {
     if (this.telemetry.platformExploded) return;
     this.telemetry.platformExploded = true;
+    (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
     this.telemetry.platformIntegrity = 0;
     this.telemetry.explosionTime = this.simTime;
     this.telemetry.explosionBallCount = this.balls.length;

@@ -381,6 +381,7 @@ export class PhysicsSimulation {
     this.phase = 'bursting';
     this.burstTimer = 0;
     this.burstFlash = 1.0;
+    (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
     this.shakeEnergy = Math.max(this.shakeEnergy, 26 * this.config.screenShake);
 
     this.wallShards = buildArenaWallShards(

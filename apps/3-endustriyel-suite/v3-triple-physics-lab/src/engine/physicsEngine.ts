@@ -281,6 +281,7 @@ export class CrushPhysicsWorld {
   public triggerPlatformBurst() {
     if (this.platformBurst) return;
     this.platformBurst = true;
+    (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
     this.platformStress = 1;
     this.burstTimeSec = this.elapsedSec;
     this.burstBallCount = this.balls.length;

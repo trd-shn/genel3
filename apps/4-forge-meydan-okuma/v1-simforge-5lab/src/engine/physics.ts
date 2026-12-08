@@ -1476,6 +1476,7 @@ export class PhysicsWorld {
   /** Catastrophic structural ring/platform explosion! */
   private triggerBreach(): void {
     this.breached = true;
+    (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
     this.breachTime = this.elapsed;
     this.breachBallCount = this.balls.length;
     this.lastPinchType = 'KRİTİK AŞIRI BASINÇ · PLATFORM PATLADI!';

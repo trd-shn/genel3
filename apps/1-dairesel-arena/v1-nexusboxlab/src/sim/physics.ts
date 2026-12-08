@@ -483,6 +483,7 @@ export class PhysicsWorld {
   public triggerBreach() {
     if (this.breached) return;
     this.breached = true;
+    (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
     this.breachTime = this.elapsedTime;
     this.integrity = 0;
     this.stressLevel = 1.0;

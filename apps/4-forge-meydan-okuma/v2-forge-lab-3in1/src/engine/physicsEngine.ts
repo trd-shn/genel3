@@ -1468,6 +1468,7 @@ export class PhysicsSimulation {
 
   private triggerPlatformShatter(config: SimConfig) {
     this.shattered = true;
+    (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
     this.integrityPct = 0;
     this.shatterTimeSec = this.elapsedSec;
     this.shatterBallCount = this.balls.length;

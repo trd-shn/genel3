@@ -506,11 +506,13 @@ export class CrushingPhysicsEngine {
   public triggerPlatformBurst(): void {
     if (this.isBurst) return;
     this.isBurst = true;
+    (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
     this.burstTime = this.elapsed;
     this.burstBallCount = this.balls.length;
     this.burstPressureMPa = Math.max(this.pressureMPa, 38.4);
     this.ringStress = 1;
     this.burstFlash = 1.0;
+    (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
     this.shakeIntensity = 26;
     this.slowMoTimer = 0.88;
     this.slowMoFactor = 0.24;

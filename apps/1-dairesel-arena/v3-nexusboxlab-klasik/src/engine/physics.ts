@@ -381,6 +381,7 @@ export class PhysicsWorld {
   public triggerPlatformExplosion(config: SimulationConfig): void {
     if (this.isBurst) return;
     this.isBurst = true;
+    (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
     this.burstElapsed = 0;
     this.integrity = 0;
     this.pressureBar = 400;

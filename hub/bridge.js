@@ -171,8 +171,15 @@
     applyVolume();
   }
 
+  // Uygulama motorları patlama anında window.__simEvent('burst') çağırır
+  var listeners = [];
+  window.__simEvent = function (name) {
+    listeners.forEach(function (fn) { try { fn(name); } catch (e) { /* yok say */ } });
+  };
+
   window.__simBridge = {
-    version: 2,
+    version: 3,
+    on: function (fn) { listeners.push(fn); },
     apply: apply,
     action: clickAction,
     canvas: biggestCanvas,

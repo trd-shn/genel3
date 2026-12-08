@@ -848,6 +848,7 @@ export class CrusherSim {
   burst(reason: 'full' | 'count' | 'time' = 'full') {
     if (this.state !== 'run') return;
     this.state = 'burst';
+    (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
     this.burstAt = this.t;
     this.burstBalls = this.n;
     this.burstReason = reason;

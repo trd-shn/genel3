@@ -519,6 +519,7 @@ export class TimlSimulation {
         this.overdriveCompress += dt;
         if (this.overdriveCompress > 1.4) {
           this.overdriveExploded = true;
+          (globalThis as { __simEvent?: (e: string) => void }).__simEvent?.('burst'); // hub: otomatik kayıt
           audioEngine.playPlatformExplosion();
           for (const pm of this.pixelMarbles) {
             const dx = pm.x - VIRTUAL_W / 2;
