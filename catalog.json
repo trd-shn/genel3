@@ -1,0 +1,151 @@
+{
+  "groups": [
+    {
+      "id": "1-dairesel-arena",
+      "title": "Dairesel Arena · Basınç Göstergeli",
+      "desc": "Yuvarlak çelik arena, ortada C-Press, sağ üstte basınç göstergesi, solda sekmeli makine listesi.",
+      "variants": [
+        {
+          "id": "v1-nexusboxlab",
+          "title": "NexusBoxLab",
+          "note": "14 makine, tek stüdyo",
+          "file": "sims/1-dairesel-arena--v1-nexusboxlab.html",
+          "thumb": "thumbs/1-dairesel-arena--v1-nexusboxlab.jpg"
+        },
+        {
+          "id": "v2-physics-lab-suite",
+          "title": "Physics Lab Suite",
+          "note": "NexusBoxLab + Splitworks + This is my Labs",
+          "file": "sims/1-dairesel-arena--v2-physics-lab-suite.html",
+          "thumb": "thumbs/1-dairesel-arena--v2-physics-lab-suite.jpg"
+        },
+        {
+          "id": "v3-nexusboxlab-klasik",
+          "title": "NexusBoxLab Klasik",
+          "note": "Sade sürüm, 14 makine",
+          "file": "sims/1-dairesel-arena--v3-nexusboxlab-klasik.html",
+          "thumb": "thumbs/1-dairesel-arena--v3-nexusboxlab-klasik.jpg"
+        }
+      ]
+    },
+    {
+      "id": "2-nx-studyo",
+      "title": "NX Stüdyo · Alt Makine Şeridi",
+      "desc": "Köşeli parantez (bracket) ezici, büyük dairesel arena, altta makine şeridi, sağda dikey basınç çubuğu.",
+      "variants": [
+        {
+          "id": "v1-nexusboxlab",
+          "title": "NexusBoxLab Stüdyo",
+          "note": "14 makine",
+          "file": "sims/2-nx-studyo--v1-nexusboxlab.html",
+          "thumb": "thumbs/2-nx-studyo--v1-nexusboxlab.jpg"
+        },
+        {
+          "id": "v2-fiziklab-5-modul",
+          "title": "FizikLab · 5 Modül",
+          "note": "NexusBoxLab, Splitworks, BimBall, Mermer, SimLoop",
+          "file": "sims/2-nx-studyo--v2-fiziklab-5-modul.html",
+          "thumb": "thumbs/2-nx-studyo--v2-fiziklab-5-modul.jpg"
+        },
+        {
+          "id": "v3-fizik-studyosu-5x",
+          "title": "5× Fizik Stüdyosu",
+          "note": "5 modül, üst sekmeler",
+          "file": "sims/2-nx-studyo--v3-fizik-studyosu-5x.html",
+          "thumb": "thumbs/2-nx-studyo--v3-fizik-studyosu-5x.jpg"
+        }
+      ]
+    },
+    {
+      "id": "3-endustriyel-suite",
+      "title": "Endüstriyel Suite · 3 Sütun",
+      "desc": "Sol makine listesi, ortada çapraz kollu arena (\"Ne olur?\" başlığı), sağda canlı telemetri.",
+      "variants": [
+        {
+          "id": "v1-nexus-industrial",
+          "title": "Nexus Industrial Suite",
+          "note": "5'i 1 arada konsol",
+          "file": "sims/3-endustriyel-suite--v1-nexus-industrial.html",
+          "thumb": "thumbs/3-endustriyel-suite--v1-nexus-industrial.jpg"
+        },
+        {
+          "id": "v2-nexus-industrial-b",
+          "title": "Nexus Industrial Suite (B)",
+          "note": "Aynı sürümün küçük farklı kopyası",
+          "file": "sims/3-endustriyel-suite--v2-nexus-industrial-b.html",
+          "thumb": "thumbs/3-endustriyel-suite--v2-nexus-industrial-b.jpg"
+        },
+        {
+          "id": "v3-triple-physics-lab",
+          "title": "Triple Physics Lab",
+          "note": "NexusBoxLab · Splitworks · This Is My Labs",
+          "file": "sims/3-endustriyel-suite--v3-triple-physics-lab.html",
+          "thumb": "thumbs/3-endustriyel-suite--v3-triple-physics-lab.jpg"
+        }
+      ]
+    },
+    {
+      "id": "4-forge-meydan-okuma",
+      "title": "Forge · Meydan Okuma",
+      "desc": "\"X topa ulaşabilecek mi?\" sayacı, dikey hidrolik pres, sağda ayar kaydırıcıları.",
+      "variants": [
+        {
+          "id": "v1-simforge-5lab",
+          "title": "SimForge 5×Lab",
+          "note": "5 modül, rehber penceresi",
+          "file": "sims/4-forge-meydan-okuma--v1-simforge-5lab.html",
+          "thumb": "thumbs/4-forge-meydan-okuma--v1-simforge-5lab.jpg"
+        },
+        {
+          "id": "v2-forge-lab-3in1",
+          "title": "Forge Lab 3'ü 1 Arada",
+          "note": "Splitworks, NexusBoxLab, ThisIsMyAI",
+          "file": "sims/4-forge-meydan-okuma--v2-forge-lab-3in1.html",
+          "thumb": "thumbs/4-forge-meydan-okuma--v2-forge-lab-3in1.jpg"
+        },
+        {
+          "id": "v3-forge-lab-3modul",
+          "title": "Forge Lab 3 Modül",
+          "note": "Take & Seed, video kaydedici",
+          "file": "sims/4-forge-meydan-okuma--v3-forge-lab-3modul.html",
+          "thumb": "thumbs/4-forge-meydan-okuma--v3-forge-lab-3modul.jpg"
+        }
+      ]
+    },
+    {
+      "id": "5-fizik-makine-lab",
+      "title": "Fizik Makine Lab · Büyük Başlık",
+      "desc": "Büyük başlıklı tanıtım düzeni, yeşil vurgu, sağda istatistik kartları ve makine ızgarası.",
+      "variants": [
+        {
+          "id": "v1-physics-machine-lab-en",
+          "title": "Physics Machine Lab (EN)",
+          "note": "İngilizce arayüz",
+          "file": "sims/5-fizik-makine-lab--v1-physics-machine-lab-en.html",
+          "thumb": "thumbs/5-fizik-makine-lab--v1-physics-machine-lab-en.jpg"
+        },
+        {
+          "id": "v2-fizik-makine-lab-tr",
+          "title": "Fizik Makine Lab (TR)",
+          "note": "Türkçe arayüz, galeri şablonları",
+          "file": "sims/5-fizik-makine-lab--v2-fizik-makine-lab-tr.html",
+          "thumb": "thumbs/5-fizik-makine-lab--v2-fizik-makine-lab-tr.jpg"
+        }
+      ]
+    },
+    {
+      "id": "6-crush-lab",
+      "title": "Crush Lab · Dikey Video",
+      "desc": "9:16 dikey sahne, \"Sığmazsa patlar!\" sayacı, tek sütun kontrol.",
+      "variants": [
+        {
+          "id": "v1-crush-lab-dikey",
+          "title": "Crush Lab",
+          "note": "Hidrolik ezme makinesi",
+          "file": "sims/6-crush-lab--v1-crush-lab-dikey.html",
+          "thumb": "thumbs/6-crush-lab--v1-crush-lab-dikey.jpg"
+        }
+      ]
+    }
+  ]
+}

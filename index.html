@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fizik Simülasyon Merkezi</title>
+<link rel="stylesheet" href="hub.css" />
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">
+    <span class="logo">⚙</span>
+    <span>
+      <b>Fizik Simülasyon Merkezi</b>
+      <small id="countLine">yükleniyor…</small>
+    </span>
+  </a>
+  <div class="crumb" id="crumb"></div>
+  <button class="ghost" id="togglePanel" title="Kontrol panelini aç/kapat">☰ Panel</button>
+</header>
+
+<div class="layout">
+  <nav class="side" id="side" aria-label="Gruplar"></nav>
+
+  <main class="main">
+    <section id="home" class="home"></section>
+    <section id="player" class="player" hidden>
+      <div class="variant-tabs" id="variantTabs"></div>
+      <div class="stage" id="stage">
+        <div class="frame-box" id="frameBox">
+          <iframe id="frame" title="Simülasyon" allow="autoplay; fullscreen"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="panel" id="panel" aria-label="Kontrol paneli">
+    <h2>Kontrol Paneli</h2>
+    <p class="hint">Buradaki ayarlar <b>bütün</b> simülasyonlara uygulanır ve kaydedilir.</p>
+
+    <div class="block">
+      <h3>Oynatma</h3>
+      <div class="row btns">
+        <button id="btnPlay" class="primary">❚❚ Duraklat</button>
+        <button id="btnRestart">↺ Yeniden</button>
+        <button id="btnBurst">💥 Patlat</button>
+      </div>
+      <label class="field">
+        <span>Hız <output id="speedOut">1.00×</output></span>
+        <input type="range" id="speed" min="0.25" max="3" step="0.05" value="1" />
+      </label>
+      <div class="row chips" id="speedChips">
+        <button data-speed="0.5">0.5×</button><button data-speed="1">1×</button>
+        <button data-speed="1.5">1.5×</button><button data-speed="2">2×</button><button data-speed="3">3×</button>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Ses</h3>
+      <label class="field">
+        <span>Seviye <output id="volOut">100%</output></span>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="1" />
+      </label>
+      <label class="switch"><input type="checkbox" id="muted" /> <span>Sessiz</span></label>
+    </div>
+
+    <div class="block">
+      <h3>Görünüm</h3>
+      <label class="switch"><input type="checkbox" id="scene" /> <span>Sadece sahne (uygulama panelini gizle)</span></label>
+      <div class="field"><span>Çerçeve oranı</span></div>
+      <div class="row chips" id="aspectChips">
+        <button data-aspect="free">Serbest</button><button data-aspect="16/9">16:9</button>
+        <button data-aspect="9/16">9:16</button><button data-aspect="1/1">1:1</button>
+      </div>
+      <label class="field">
+        <span>Parlaklık <output id="briOut">100%</output></span>
+        <input type="range" id="brightness" min="0.5" max="1.5" step="0.05" value="1" />
+      </label>
+      <label class="field">
+        <span>Doygunluk <output id="satOut">100%</output></span>
+        <input type="range" id="saturate" min="0" max="2" step="0.05" value="1" />
+      </label>
+    </div>
+
+    <div class="block">
+      <h3>Video Kaydı</h3>
+      <div class="row btns">
+        <button id="btnRec" class="rec">● Kaydı Başlat</button>
+        <span id="recTime" class="rec-time"></span>
+      </div>
+      <p class="hint">Sahnedeki canvas + ses .webm olarak indirilir.</p>
+    </div>
+
+    <div class="block">
+      <button id="btnReset" class="ghost wide">Ayarları sıfırla</button>
+      <p class="hint keys">Kısayollar: <kbd>Boşluk</kbd> duraklat · <kbd>R</kbd> yeniden · <kbd>B</kbd> patlat · <kbd>F</kbd> sahne · <kbd>M</kbd> ses · <kbd>←</kbd><kbd>→</kbd> varyant</p>
+    </div>
+  </aside>
+</div>
+
+<script src="hub.js"></script>
+</body>
+</html>
