@@ -16,18 +16,16 @@ hepsi **tek bir kontrol panelinden** yönetilecek şekilde tek sitede toplandı.
 | 5 | Fizik Makine Lab · Büyük Başlık | `v1-physics-machine-lab-en` (ok (3).zip), `v2-fizik-makine-lab-tr` (ok (5).zip) |
 | 6 | Crush Lab · Dikey Video | `v1-crush-lab-dikey` (ok (7).zip) |
 
-## Tek kontrol paneli
+## Kullanım (mobil öncelikli)
 
-Sağdaki panel her simülasyona aynı şekilde uygulanır ve tarayıcıda kaydedilir:
+Ekranda sadece sahne var; uygulamaların kendi panelleri gizli. Ekranda görünen = kaydedilen video.
 
-- **Oynatma:** Duraklat / Devam, Yeniden başlat, Patlat, Hız (0.25×–3×)
-- **Ses:** seviye, sessiz
-- **Görünüm:** Sadece sahne (uygulamanın kendi panelini gizler), çerçeve oranı (Serbest / 16:9 / 9:16 / 1:1), parlaklık, doygunluk
-- **Video kaydı:** sahne + ses `.webm` olarak iner
-- **Kısayollar:** `Boşluk` duraklat · `R` yeniden · `B` patlat · `F` sahne · `M` ses · `←` `→` önceki/sonraki simülasyon
+Alt menü: **Liste** · **Yeniden** · **Oynat/Duraklat** · **Kayıt** · **Ayarlar** (hız, oran 9:16/1:1/4:5/16:9, kalite 720p/1080p/1440p, ses, patlat).
+Sahnede sağa/sola kaydırınca sonraki/önceki simülasyon açılır.
 
-Bu, her simülasyonun başına eklenen `hub/bridge.js` köprüsüyle yapılır (zaman ölçeği, ses ana kazancı, buton tetikleme).
-Her uygulamanın kendine özgü ayarları (makine seçimi, top sayısı vb.) uygulamanın kendi panelinde durmaya devam eder.
+Kayıt: tarayıcı destekliyorsa H.264 `.mp4` (telefon galerisi ve sosyal medya doğrudan açar), yoksa `.webm`. Telefonda paylaş menüsü açılır.
+
+Masaüstü kısayolları: `Boşluk` duraklat · `R` yeniden · `B` patlat · `K` kayıt · `M` ses · `←` `→` önceki/sonraki.
 
 ## Klasör yapısı
 

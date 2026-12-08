@@ -149,6 +149,12 @@ export function App() {
     syncAudioForModule(moduleRef.current);
   }, [syncAudioForModule]);
 
+  // Herhangi bir dokunuşta sesi aç (hub'dan gelen dokunuşlar dahil)
+  useEffect(() => {
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    return () => window.removeEventListener('pointerdown', unlockAudio);
+  }, [unlockAudio]);
+
   const handleSelectModule = useCallback(
     (mod: AppModule) => {
       unlockAudio();

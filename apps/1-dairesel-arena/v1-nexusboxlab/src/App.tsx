@@ -74,6 +74,12 @@ export function App() {
     );
   }, []);
 
+  // Herhangi bir dokunuşta sesi aç (hub'dan gelen dokunuşlar dahil)
+  useEffect(() => {
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    return () => window.removeEventListener('pointerdown', unlockAudio);
+  }, [unlockAudio]);
+
   // Sync config patches immediately to live PhysicsWorld
   const updateConfig = useCallback((patch: Partial<SimConfig>) => {
     unlockAudio();

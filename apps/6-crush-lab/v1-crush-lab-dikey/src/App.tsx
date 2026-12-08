@@ -172,6 +172,12 @@ export default function App() {
   const simRef = useRef<Sim | null>(null);
   const rendRef = useRef<Renderer | null>(null);
   const audioRef = useRef<AudioFx>(new AudioFx());
+  // Herhangi bir dokunuşta sesi aç (hub'dan gelen dokunuşlar dahil)
+  useEffect(() => {
+    const unlock = () => audioRef.current.ensure();
+    window.addEventListener('pointerdown', unlock, { passive: true });
+    return () => window.removeEventListener('pointerdown', unlock);
+  }, []);
   const pausedRef = useRef(false);
   const [paused, setPaused] = useState(false);
   const [recording, setRecording] = useState(false);

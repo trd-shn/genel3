@@ -2,101 +2,83 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Fizik Simülasyon Merkezi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="theme-color" content="#000000" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<title>Sim</title>
 <link rel="stylesheet" href="hub.css" />
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#/">
-    <span class="logo">⚙</span>
-    <span>
-      <b>Fizik Simülasyon Merkezi</b>
-      <small id="countLine">yükleniyor…</small>
-    </span>
-  </a>
-  <div class="crumb" id="crumb"></div>
-  <button class="ghost" id="togglePanel" title="Kontrol panelini aç/kapat">☰ Panel</button>
-</header>
+<!-- Simülasyon burada, ekranın arkasında masaüstü boyutunda çalışır; görünmez -->
+<div class="engine"><iframe id="frame" title="sim" allow="autoplay"></iframe></div>
 
-<div class="layout">
-  <nav class="side" id="side" aria-label="Gruplar"></nav>
+<!-- Görünen tek şey: kayıt canvas'ı (ne görüyorsan o kaydedilir) -->
+<main class="stage" id="stage">
+  <canvas id="out"></canvas>
+  <div class="rec-badge" id="recBadge" hidden><i></i><span id="recTime">00:00</span></div>
+  <div class="toast" id="toast" hidden></div>
+</main>
 
-  <main class="main">
-    <section id="home" class="home"></section>
-    <section id="player" class="player" hidden>
-      <div class="variant-tabs" id="variantTabs"></div>
-      <div class="stage" id="stage">
-        <div class="frame-box" id="frameBox">
-          <iframe id="frame" title="Simülasyon" allow="autoplay; fullscreen"></iframe>
-        </div>
-      </div>
-    </section>
-  </main>
+<nav class="bar" aria-label="menü">
+  <button id="bList" aria-label="Liste">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+  </button>
+  <button id="bRestart" aria-label="Yeniden">
+    <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>
+  </button>
+  <button id="bPlay" class="big" aria-label="Oynat/Duraklat">
+    <svg viewBox="0 0 24 24" class="i-pause"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    <svg viewBox="0 0 24 24" class="i-play"><path d="M7 4.5v15l13-7.5z"/></svg>
+  </button>
+  <button id="bRec" aria-label="Kayıt">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4" class="dot"/></svg>
+  </button>
+  <button id="bSet" aria-label="Ayarlar">
+    <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+  </button>
+</nav>
 
-  <aside class="panel" id="panel" aria-label="Kontrol paneli">
-    <h2>Kontrol Paneli</h2>
-    <p class="hint">Buradaki ayarlar <b>bütün</b> simülasyonlara uygulanır ve kaydedilir.</p>
+<div class="scrim" id="scrim" hidden></div>
 
-    <div class="block">
-      <h3>Oynatma</h3>
-      <div class="row btns">
-        <button id="btnPlay" class="primary">❚❚ Duraklat</button>
-        <button id="btnRestart">↺ Yeniden</button>
-        <button id="btnBurst">💥 Patlat</button>
-      </div>
-      <label class="field">
-        <span>Hız <output id="speedOut">1.00×</output></span>
-        <input type="range" id="speed" min="0.25" max="3" step="0.05" value="1" />
-      </label>
-      <div class="row chips" id="speedChips">
-        <button data-speed="0.5">0.5×</button><button data-speed="1">1×</button>
-        <button data-speed="1.5">1.5×</button><button data-speed="2">2×</button><button data-speed="3">3×</button>
-      </div>
+<section class="sheet" id="sheetList" hidden>
+  <div class="grip"></div>
+  <div id="list"></div>
+</section>
+
+<section class="sheet" id="sheetSet" hidden>
+  <div class="grip"></div>
+  <div class="opt">
+    <svg viewBox="0 0 24 24" aria-label="Hız"><path d="M12 13l4-4"/><path d="M4 17a8 8 0 1 1 16 0"/></svg>
+    <div class="seg" id="speedSeg">
+      <button data-v="0.5">0.5×</button><button data-v="1">1×</button><button data-v="1.5">1.5×</button><button data-v="2">2×</button><button data-v="3">3×</button>
     </div>
-
-    <div class="block">
-      <h3>Ses</h3>
-      <label class="field">
-        <span>Seviye <output id="volOut">100%</output></span>
-        <input type="range" id="volume" min="0" max="1" step="0.01" value="1" />
-      </label>
-      <label class="switch"><input type="checkbox" id="muted" /> <span>Sessiz</span></label>
+  </div>
+  <div class="opt">
+    <svg viewBox="0 0 24 24" aria-label="Oran"><rect x="7" y="3" width="10" height="18" rx="2"/></svg>
+    <div class="seg" id="aspectSeg">
+      <button data-v="9:16">9:16</button><button data-v="1:1">1:1</button><button data-v="4:5">4:5</button><button data-v="16:9">16:9</button>
     </div>
-
-    <div class="block">
-      <h3>Görünüm</h3>
-      <label class="switch"><input type="checkbox" id="scene" /> <span>Sadece sahne (uygulama panelini gizle)</span></label>
-      <div class="field"><span>Çerçeve oranı</span></div>
-      <div class="row chips" id="aspectChips">
-        <button data-aspect="free">Serbest</button><button data-aspect="16/9">16:9</button>
-        <button data-aspect="9/16">9:16</button><button data-aspect="1/1">1:1</button>
-      </div>
-      <label class="field">
-        <span>Parlaklık <output id="briOut">100%</output></span>
-        <input type="range" id="brightness" min="0.5" max="1.5" step="0.05" value="1" />
-      </label>
-      <label class="field">
-        <span>Doygunluk <output id="satOut">100%</output></span>
-        <input type="range" id="saturate" min="0" max="2" step="0.05" value="1" />
-      </label>
+  </div>
+  <div class="opt">
+    <svg viewBox="0 0 24 24" aria-label="Kalite"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 15V9l3 3 3-3v6"/></svg>
+    <div class="seg" id="qualitySeg">
+      <button data-v="720">720p</button><button data-v="1080">1080p</button><button data-v="1440">1440p</button>
     </div>
-
-    <div class="block">
-      <h3>Video Kaydı</h3>
-      <div class="row btns">
-        <button id="btnRec" class="rec">● Kaydı Başlat</button>
-        <span id="recTime" class="rec-time"></span>
-      </div>
-      <p class="hint">Sahnedeki canvas + ses .webm olarak indirilir.</p>
-    </div>
-
-    <div class="block">
-      <button id="btnReset" class="ghost wide">Ayarları sıfırla</button>
-      <p class="hint keys">Kısayollar: <kbd>Boşluk</kbd> duraklat · <kbd>R</kbd> yeniden · <kbd>B</kbd> patlat · <kbd>F</kbd> sahne · <kbd>M</kbd> ses · <kbd>←</kbd><kbd>→</kbd> varyant</p>
-    </div>
-  </aside>
-</div>
+  </div>
+  <div class="opt">
+    <button class="icon-btn" id="bMute" aria-label="Ses">
+      <svg viewBox="0 0 24 24" class="i-on"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+      <svg viewBox="0 0 24 24" class="i-off"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+    <input type="range" id="volume" min="0" max="1" step="0.01" aria-label="Ses seviyesi" />
+  </div>
+  <div class="opt">
+    <button class="wide" id="bBurst" aria-label="Patlat">
+      <svg viewBox="0 0 24 24"><path d="M12 2l2 6 6-2-4 5 6 3-7 1 1 7-4-5-4 5 1-7-7-1 6-3-4-5 6 2z"/></svg>
+    </button>
+  </div>
+</section>
 
 <script src="hub.js"></script>
 </body>
