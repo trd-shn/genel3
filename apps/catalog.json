@@ -1,0 +1,61 @@
+{
+  "groups": [
+    {
+      "id": "1-dairesel-arena",
+      "title": "Dairesel Arena · Basınç Göstergeli",
+      "desc": "Yuvarlak çelik arena, ortada C-Press, sağ üstte basınç göstergesi, solda sekmeli makine listesi.",
+      "variants": [
+        { "id": "v1-nexusboxlab", "title": "NexusBoxLab", "note": "14 makine, tek stüdyo" },
+        { "id": "v2-physics-lab-suite", "title": "Physics Lab Suite", "note": "NexusBoxLab + Splitworks + This is my Labs" },
+        { "id": "v3-nexusboxlab-klasik", "title": "NexusBoxLab Klasik", "note": "Sade sürüm, 14 makine" }
+      ]
+    },
+    {
+      "id": "2-nx-studyo",
+      "title": "NX Stüdyo · Alt Makine Şeridi",
+      "desc": "Köşeli parantez (bracket) ezici, büyük dairesel arena, altta makine şeridi, sağda dikey basınç çubuğu.",
+      "variants": [
+        { "id": "v1-nexusboxlab", "title": "NexusBoxLab Stüdyo", "note": "14 makine" },
+        { "id": "v2-fiziklab-5-modul", "title": "FizikLab · 5 Modül", "note": "NexusBoxLab, Splitworks, BimBall, Mermer, SimLoop" },
+        { "id": "v3-fizik-studyosu-5x", "title": "5× Fizik Stüdyosu", "note": "5 modül, üst sekmeler" }
+      ]
+    },
+    {
+      "id": "3-endustriyel-suite",
+      "title": "Endüstriyel Suite · 3 Sütun",
+      "desc": "Sol makine listesi, ortada çapraz kollu arena (\"Ne olur?\" başlığı), sağda canlı telemetri.",
+      "variants": [
+        { "id": "v1-nexus-industrial", "title": "Nexus Industrial Suite", "note": "5'i 1 arada konsol" },
+        { "id": "v2-nexus-industrial-b", "title": "Nexus Industrial Suite (B)", "note": "Aynı sürümün küçük farklı kopyası" },
+        { "id": "v3-triple-physics-lab", "title": "Triple Physics Lab", "note": "NexusBoxLab · Splitworks · This Is My Labs" }
+      ]
+    },
+    {
+      "id": "4-forge-meydan-okuma",
+      "title": "Forge · Meydan Okuma",
+      "desc": "\"X topa ulaşabilecek mi?\" sayacı, dikey hidrolik pres, sağda ayar kaydırıcıları.",
+      "variants": [
+        { "id": "v1-simforge-5lab", "title": "SimForge 5×Lab", "note": "5 modül, rehber penceresi" },
+        { "id": "v2-forge-lab-3in1", "title": "Forge Lab 3'ü 1 Arada", "note": "Splitworks, NexusBoxLab, ThisIsMyAI" },
+        { "id": "v3-forge-lab-3modul", "title": "Forge Lab 3 Modül", "note": "Take & Seed, video kaydedici" }
+      ]
+    },
+    {
+      "id": "5-fizik-makine-lab",
+      "title": "Fizik Makine Lab · Büyük Başlık",
+      "desc": "Büyük başlıklı tanıtım düzeni, yeşil vurgu, sağda istatistik kartları ve makine ızgarası.",
+      "variants": [
+        { "id": "v1-physics-machine-lab-en", "title": "Physics Machine Lab (EN)", "note": "İngilizce arayüz" },
+        { "id": "v2-fizik-makine-lab-tr", "title": "Fizik Makine Lab (TR)", "note": "Türkçe arayüz, galeri şablonları" }
+      ]
+    },
+    {
+      "id": "6-crush-lab",
+      "title": "Crush Lab · Dikey Video",
+      "desc": "9:16 dikey sahne, \"Sığmazsa patlar!\" sayacı, tek sütun kontrol.",
+      "variants": [
+        { "id": "v1-crush-lab-dikey", "title": "Crush Lab", "note": "Hidrolik ezme makinesi" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #090b0f;
+    color: #e5e9f0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Industrial custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1016;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272d3a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4659;
+}
+
+/* Industrial range sliders */
+input[type="range"].industrial-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: linear-gradient(90deg, #1b202b, #283040);
+  border-radius: 3px;
+  border: 1px solid #30394a;
+  outline: none;
+}
+
+input[type="range"].industrial-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+  border: 1px solid #fef3c7;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.45);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+input[type="range"].industrial-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Hazard stripe utility */
+.hazard-stripe-bar {
+  background: repeating-linear-gradient(
+    -45deg,
+    #f59e0b,
+    #f59e0b 8px,
+    #111318 8px,
+    #111318 16px
+  );
+}
+
+/* Subtle metallic brushed panel background */
+.industrial-panel {
+  background: linear-gradient(180deg, #131720 0%, #0e1118 100%);
+  border: 1px solid #232a38;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
